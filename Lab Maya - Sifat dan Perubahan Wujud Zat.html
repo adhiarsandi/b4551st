@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Virtual – Sifat dan Perubahan Wujud Zat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@charset "utf-8";
+
+:root { --bg:#eef2f7; --surf:#ffffff; --surf2:#f8fafc; --border:#dde3ec; --border2:#c5cfe0;
+  --acc:#ea580c; --acc2:#fb923c; --acc3:#9a3412;
+  --yellow:#d97706; --red:#dc2626; --green:#059669; --blue:#0284c7;
+  --text:#1e293b; --text2:#475569; --text3:#94a3b8; --h:56px; }
+
+@media (max-width: 768px){ :root{ --h:46px; } }
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ height:100%; overflow:hidden; }
+body{ font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); display:flex; flex-direction:column; }
+body::before{ content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(60% 40% at 10% 0%, rgba(234,88,12,0.07) 0%, transparent 60%),
+    radial-gradient(40% 50% at 90% 100%, rgba(2,132,199,0.06) 0%, transparent 60%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(148,163,184,0.08) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(148,163,184,0.08) 40px); }
+
+header{ position:relative; z-index:10; height:var(--h); flex-shrink:0;
+  background:linear-gradient(135deg,#1c1006,#7c2d12,#c2410c); backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; padding:0 14px; gap:12px;
+  box-shadow:0 2px 10px rgba(60,20,0,0.45); }
+.logo{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.logo-icon{ width:35px; height:35px; border-radius:9px; background:#fff; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:19px; box-shadow:0 2px 8px rgba(0,0,0,0.15); flex-shrink:0; }
+.logo-text{ font-family:'Space Grotesk',sans-serif; font-size:clamp(15px,2vw,20px); font-weight:700; color:#fff; line-height:1.1; }
+.logo-sub{ font-size:9.5px; color:rgba(255,255,255,0.75); }
+nav{ display:flex; gap:2px; flex:1; overflow-x:auto; }
+nav::-webkit-scrollbar{ display:none; }
+.nb{ position:relative; background:none; border:none; color:rgba(255,255,255,0.7); cursor:pointer; font-family:'Inter',sans-serif; font-size:clamp(12px,1.3vw,14px); font-weight:500; padding:0 13px; height:var(--h); white-space:nowrap; transition:color .2s; display:flex; align-items:center; gap:6px; }
+.nb::after{ content:""; position:absolute; bottom:0; left:10px; right:10px; height:2px; background:#fff; transform:scaleX(0); transition:transform .2s; border-radius:2px 2px 0 0; }
+.nb:hover{ color:rgba(255,255,255,0.95); }
+.nb.active{ color:#fff; }
+.nb.active::after{ transform:scaleX(1); }
+.nb .nic{ font-size:16px; }
+#menuToggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; color:#fff; flex-shrink:0; }
+#menuToggle svg{ display:block; }
+@media (max-width:640px){
+  header{ padding:0 10px; }
+  .logo-text{ font-size:15px; }
+  .logo-sub{ display:none; }
+  #menuToggle{ display:flex; align-items:center; justify-content:center; margin-left:auto; }
+  nav{ display:none; flex-direction:column; position:fixed; top:var(--h); right:0; left:0; z-index:999;
+    background:linear-gradient(#1c1006,#7c2d12); border-bottom:1px solid rgba(255,255,255,0.15);
+    box-shadow:0 8px 24px rgba(0,0,0,0.35); overflow:visible; gap:0; flex:0 0 auto; }
+  nav.open{ display:flex; }
+  .nb{ height:52px; width:100%; text-align:left; padding:0 18px; border-bottom:1px solid rgba(255,255,255,0.07); font-size:14px; }
+  .nb::after{ display:none; }
+  .nb.active{ background:rgba(255,255,255,0.08); }
+}
+
+#app{ position:relative; z-index:1; flex:1; overflow:hidden; display:flex; flex-direction:column; }
+.page{ display:none; flex:1; overflow:hidden; }
+.page.active{ display:flex; flex-direction:column; }
+@keyframes fu{ 0%{opacity:0; transform:translateY(7px);} 100%{opacity:1; transform:translateY(0);} }
+.page.active{ animation:fu .22s ease; }
+.scroll{ flex:1; overflow-y:auto; padding:10px 14px 14px; }
+.scroll::-webkit-scrollbar{ width:4px; }
+.scroll::-webkit-scrollbar-thumb{ background:var(--border2); border-radius:2px; }
+
+.card{ background:var(--surf); border:1px solid var(--border); border-radius:9px; padding:12px 14px; margin-bottom:7px; transition:border-color .2s, box-shadow .2s; box-shadow:0 1px 3px rgba(30,41,59,0.06); }
+.card:hover{ border-color:var(--border2); box-shadow:0 3px 10px rgba(30,41,59,0.09); }
+.ch{ display:flex; align-items:center; gap:7px; margin-bottom:8px; }
+.ci{ width:24px; height:24px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+.ci.b{ background:rgba(2,132,199,0.1); } .ci.y{ background:rgba(217,119,6,0.1); }
+.ci.g{ background:rgba(5,150,105,0.1); } .ci.r{ background:rgba(234,88,12,0.1); }
+.ct{ font-family:'Space Grotesk',sans-serif; font-size:clamp(13px,1.5vw,15px); font-weight:700; color:var(--acc3); }
+.card p{ font-size:clamp(12px,1.3vw,14px); line-height:1.7; color:var(--text2); margin-bottom:6px; }
+.card p:last-child{ margin-bottom:0; }
+.olist{ list-style:none; }
+.olist li{ display:flex; align-items:flex-start; gap:7px; font-size:clamp(12px,1.3vw,14px); color:var(--text2); line-height:1.6; padding:4px 0; border-bottom:1px solid var(--border); }
+.olist li:last-child{ border-bottom:none; }
+.olist li::before{ content:"›"; color:var(--acc); font-weight:700; font-size:15px; margin-top:-1px; }
+.fgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px; margin-top:5px; }
+.fi{ background:var(--surf2); border:1px solid var(--border); border-radius:7px; padding:8px 10px; }
+.fi strong{ display:block; font-size:clamp(11px,1.2vw,13px); color:var(--acc3); margin-bottom:3px; }
+.fi span{ font-size:clamp(11px,1.2vw,13px); color:var(--text2); line-height:1.5; }
+.sep{ display:flex; align-items:center; gap:8px; margin:8px 0 5px; }
+.sep span{ font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--acc); letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; font-weight:600; }
+.sep::before,.sep::after{ content:""; flex:1; height:1px; background:var(--border); }
+
+.article-hero{ background:linear-gradient(135deg,#7c2d12,#ea580c); border-radius:12px; padding:20px 26px; margin-bottom:14px; position:relative; overflow:hidden; box-shadow:0 4px 20px rgba(234,88,12,0.22); }
+.article-hero::after{ content:"🌡️"; position:absolute; right:20px; top:-12px; font-size:88px; opacity:.09; pointer-events:none; }
+.article-kelas{ font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.18em; color:#fed7aa; text-transform:uppercase; margin-bottom:6px; }
+.article-judul{ font-family:'Space Grotesk',sans-serif; font-size:clamp(15px,2.5vw,22px); font-weight:800; color:#fff; line-height:1.25; margin-bottom:8px; }
+.article-meta{ display:flex; gap:12px; flex-wrap:wrap; }
+.article-meta span{ font-size:10.5px; color:rgba(255,255,255,0.75); display:flex; align-items:center; gap:4px; }
+.article-body{ font-size:clamp(11.5px,1.3vw,13.5px); line-height:1.75; color:var(--text2); }
+.article-body p{ margin-bottom:9px; }
+.article-body strong{ color:var(--text); }
+.callout{ border-radius:8px; padding:9px 13px; margin:9px 0; }
+.callout-info{ background:#eff6ff; border-left:3px solid #2563eb; }
+.callout-warn{ background:#fffbeb; border-left:3px solid #d97706; }
+.callout-danger{ background:#fff1f2; border-left:3px solid #dc2626; }
+.callout-success{ background:#ecfdf5; border-left:3px solid #059669; }
+.callout-lbl{ font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px; }
+.callout-info .callout-lbl{ color:#1d4ed8; } .callout-warn .callout-lbl{ color:#92400e; }
+.callout-danger .callout-lbl{ color:#991b1b; } .callout-success .callout-lbl{ color:#047857; }
+.callout-body{ font-size:clamp(11px,1.2vw,12.5px); line-height:1.6; color:var(--text2); }
+
+.wujud-row{ display:flex; gap:8px; margin:9px 0; flex-wrap:wrap; }
+.wujud-badge{ flex:1; min-width:120px; border-radius:8px; padding:10px 12px; text-align:center; border:1px solid transparent; }
+.wujud-padat{ background:#eff6ff; border-color:#bfdbfe; } .wujud-padat .wujud-letter{ color:#2563eb; }
+.wujud-cair{ background:#ecfeff; border-color:#a5f3fc; } .wujud-cair .wujud-letter{ color:#0891b2; }
+.wujud-gas{ background:#fff7ed; border-color:#fed7aa; } .wujud-gas .wujud-letter{ color:#ea580c; }
+.wujud-letter{ font-size:26px; }
+.wujud-name{ font-size:10.5px; font-weight:600; color:var(--text2); margin-top:2px; }
+.wujud-desc{ font-size:9.5px; color:var(--text3); margin-top:2px; line-height:1.4; }
+
+.r0-table{ width:100%; border-collapse:collapse; font-size:11.5px; margin:8px 0; }
+.r0-table th{ background:#fff7ed; color:var(--acc3); padding:6px 10px; text-align:left; border:1px solid var(--border); font-size:10px; text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
+.r0-table td{ padding:5px 10px; border:1px solid var(--border); color:var(--text2); }
+.r0-table tr:nth-child(2n) td{ background:#f8fafc; }
+
+.ctrl-panel{ background:var(--surf); border:1px solid var(--border); border-radius:9px; padding:12px; display:flex; flex-direction:column; gap:8px; overflow-y:auto; box-shadow:0 1px 3px rgba(30,41,59,0.06); }
+.ctrl-panel h3{ font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; color:var(--acc3); }
+.cg label{ display:block; font-size:9.5px; font-weight:600; color:var(--text3); letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
+select{ width:100%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23ea580c' d='M5 7L0 2h10z'/%3E%3C/svg%3E") right 8px center no-repeat #fff;
+  border:1px solid var(--border); border-radius:6px; color:var(--text); padding:6px 26px 6px 8px; font-family:'Inter',sans-serif; font-size:11.5px; outline:none; cursor:pointer; appearance:none; transition:border-color .17s; }
+select:focus{ border-color:var(--acc); box-shadow:0 0 0 2px rgba(234,88,12,0.1); }
+select:disabled{ opacity:.5; cursor:not-allowed; }
+input[type=range]{ accent-color:var(--acc); width:100%; }
+input[type=range]:disabled{ opacity:.5; }
+.btn{ width:100%; border:none; border-radius:6px; padding:8px; font-family:'Inter',sans-serif; font-size:11.5px; font-weight:600; cursor:pointer; transition:.17s; }
+.btn-start{ background:linear-gradient(135deg,#9a3412,#ea580c); color:#fff; box-shadow:0 2px 8px rgba(234,88,12,0.3); }
+.btn-start:hover{ transform:translateY(-1px); box-shadow:0 4px 14px rgba(234,88,12,0.35); }
+.btn-start:disabled{ opacity:.4; cursor:not-allowed; transform:none; box-shadow:none; }
+.btn-stop{ background:#fff1f2; border:1px solid #fecdd3; color:var(--red); }
+.btn-stop:hover{ background:#ffe4e6; }
+.btn-stop:disabled{ opacity:.35; cursor:not-allowed; }
+.btn-reset{ background:var(--surf2); border:1px solid var(--border); color:var(--text2); }
+.btn-reset:hover{ border-color:var(--acc); color:var(--acc); background:#fff7ed; }
+.sbox{ flex:1; background:var(--surf2); border:1px solid var(--border); border-radius:6px; padding:6px; text-align:center; }
+.sv{ font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:500; color:var(--acc); display:block; }
+.sl{ font-size:9px; color:var(--text3); text-transform:uppercase; letter-spacing:.06em; }
+.wstable{ width:100%; border-collapse:collapse; font-size:11px; }
+.wstable th{ background:#fff7ed; color:var(--acc3); padding:6px 9px; text-align:left; border:1px solid var(--border); font-size:10px; text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
+.wstable td{ padding:5px 9px; border:1px solid var(--border); color:var(--text2); }
+.wstable tr:nth-child(2n) td{ background:#f8fafc; }
+.wstable tr:hover td{ background:#fff7ed; }
+.legend-dot{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; }
+.disc-area{ width:100%; border:1px solid var(--border); border-radius:7px; padding:9px 11px; font-family:'Inter',sans-serif; font-size:12px; color:var(--text); background:var(--surf2); resize:none; outline:none; transition:border-color .17s; line-height:1.6; }
+.disc-area:focus{ border-color:var(--acc); box-shadow:0 0 0 2px rgba(234,88,12,0.1); }
+
+/* Teori tabs */
+#teori-tabbar::-webkit-scrollbar{ height:3px; }
+#teori-tabbar::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.2); border-radius:2px; }
+.ttab{ background:none; border:none; color:rgba(255,255,255,0.55); cursor:pointer; font-family:'Inter',sans-serif; font-size:clamp(11px,1.2vw,13px); font-weight:500; padding:0 13px; height:38px; white-space:nowrap; display:flex; align-items:center; gap:6px; position:relative; transition:color .18s; flex-shrink:0; }
+.ttab::after{ content:""; position:absolute; bottom:0; left:8px; right:8px; height:2px; background:#fb923c; transform:scaleX(0); transition:transform .2s; border-radius:2px 2px 0 0; }
+.ttab:hover{ color:rgba(255,255,255,0.85); }
+.ttab.active{ color:#fff; }
+.ttab.active::after{ transform:scaleX(1); }
+.ttab .tnum{ width:18px; height:18px; border-radius:50%; background:rgba(255,255,255,0.12); font-size:9px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .18s; }
+.ttab.active .tnum{ background:var(--acc); }
+.tpanel{ display:none; flex:1; overflow-y:auto; padding:16px 18px 20px; }
+.tpanel.active{ display:block; animation:fu .2s ease; }
+.tpanel::-webkit-scrollbar{ width:4px; }
+.tpanel::-webkit-scrollbar-thumb{ background:var(--border2); border-radius:2px; }
+.tnav{ display:flex; align-items:center; justify-content:space-between; margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
+.tnav-btn{ display:flex; align-items:center; gap:6px; background:none; border:1px solid var(--border); border-radius:8px; padding:7px 14px; font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:var(--text2); cursor:pointer; transition:.17s; }
+.tnav-btn:hover{ border-color:var(--acc); color:var(--acc); background:#fff7ed; }
+.tnav-btn:disabled{ opacity:.3; cursor:default; pointer-events:none; }
+.tnav-prog{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text3); letter-spacing:.06em; }
+
+/* Thermometer widget */
+.thermo-wrap{ display:flex; flex-direction:column; align-items:center; gap:6px; width:42px; flex-shrink:0; }
+.thermo-tube{ position:relative; width:14px; flex:1; border-radius:7px; background:#e2e8f0; border:1px solid var(--border2); overflow:hidden; display:flex; align-items:flex-end; }
+.thermo-fill{ width:100%; background:linear-gradient(0deg,#ea580c,#fb923c); border-radius:0 0 7px 7px; transition:height .25s linear, background .25s linear; }
+.thermo-bulb{ width:22px; height:22px; border-radius:50%; background:#ea580c; border:1px solid var(--border2); margin-top:-11px; z-index:1; box-shadow:0 0 0 3px var(--surf); transition:background .25s linear; }
+.thermo-label{ font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--text2); font-weight:600; }
+
+/* Simulation stage */
+.stage-wrap{ position:relative; flex:1; min-height:0; background:var(--surf2); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+
+/* Load screen */
+#loadScreen{ position:fixed; inset:0; z-index:99999; background:linear-gradient(135deg,#1c1006 0%,#7c2d12 50%,#ea580c 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity .6s; }
+#loadScreen.hide{ opacity:0; pointer-events:none; }
+#loadScreen::before{ content:""; position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(255,255,255,0.05), transparent 45%); }
+#loadScreen > *{ position:relative; z-index:2; }
+.load-logo{ width:clamp(56px,8vw,80px); height:clamp(56px,8vw,80px); border-radius:20px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:clamp(28px,4vw,40px); margin-bottom:16px; box-shadow:0 8px 28px rgba(0,0,0,0.3); }
+.load-title{ font-family:'Space Grotesk',sans-serif; font-size:clamp(18px,2.5vw,28px); font-weight:800; color:#fff; text-align:center; margin-bottom:4px; }
+.load-sub{ font-family:'JetBrains Mono',monospace; font-size:clamp(10px,1.1vw,12px); color:#fed7aa; letter-spacing:.15em; text-transform:uppercase; text-align:center; margin-bottom:28px; }
+.load-bar-wrap{ width:clamp(220px,28vw,340px); height:6px; background:rgba(255,255,255,0.15); border-radius:6px; overflow:hidden; margin-bottom:8px; }
+.load-bar-slide{ height:100%; width:0%; background:linear-gradient(90deg,#fed7aa,#fb923c,#fde68a); border-radius:6px; transition:width .1s linear; }
+.load-percent{ font-family:'JetBrains Mono',monospace; font-size:clamp(12px,1.4vw,15px); color:#fff; font-weight:700; margin-bottom:14px; text-align:center; letter-spacing:.05em; }
+.load-status{ font-size:clamp(11px,1.1vw,12px); color:#fed7aa; font-family:'Inter',sans-serif; margin-bottom:32px; min-height:16px; text-align:center; }
+#btnMulai{ display:none; background:linear-gradient(135deg,#059669,#10b981); color:#fff; border:none; border-radius:10px; padding:10px 28px; font-family:'Space Grotesk',sans-serif; font-size:clamp(12px,1.3vw,14px); font-weight:700; cursor:pointer; letter-spacing:.03em; box-shadow:0 4px 18px rgba(5,150,105,0.4); transition:transform .18s, box-shadow .18s; }
+#btnMulai:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 8px 28px rgba(5,150,105,0.5); }
+@keyframes btnPop{ 0%{opacity:0; transform:scale(.7);} 100%{opacity:1; transform:scale(1);} }
+#btnMulai.show{ display:block; animation:btnPop .4s cubic-bezier(.34,1.56,.64,1); }
+
+::-webkit-scrollbar{ width:4px; height:4px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:var(--border2); border-radius:2px; }
+
+@media print{
+  header, #loadScreen, .nb, .ctrl-panel, .tnav, #teori-tabbar{ display:none !important; }
+  .page{ display:block !important; }
+  body{ overflow:visible; height:auto; }
+  #app{ overflow:visible; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadScreen">
+  <div class="load-logo">🌡️</div>
+  <div class="load-title">Lab Maya IPA</div>
+  <div class="load-sub">Sifat &amp; Perubahan Wujud Zat</div>
+  <div class="load-bar-wrap"><div class="load-bar-slide" id="loadBar"></div></div>
+  <div class="load-percent" id="loadPercent">0%</div>
+  <div class="load-status" id="loadStatus">Menyiapkan laboratorium...</div>
+  <button id="btnMulai">Mulai Praktikum</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🌡️</div>
+    <div><div class="logo-text">Lab Maya IPA</div><div class="logo-sub">Sifat &amp; Perubahan Wujud Zat</div></div>
+  </div>
+  <button id="menuToggle" aria-label="Menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+  <nav id="mainNav">
+    <button class="nb active" data-page="tujuan"><span class="nic">🎯</span>Tujuan</button>
+    <button class="nb" data-page="teori"><span class="nic">📖</span>Teori</button>
+    <button class="nb" data-page="prosedur"><span class="nic">📋</span>Prosedur</button>
+    <button class="nb" data-page="simulasi"><span class="nic">🧪</span>Simulasi</button>
+    <button class="nb" data-page="diskusi"><span class="nic">💬</span>Diskusi</button>
+  </nav>
+</header>
+
+<div id="app">
+
+<!-- ═══ TUJUAN ═══ -->
+<div id="page-tujuan" class="page active">
+  <div class="scroll">
+
+    <div style="background:linear-gradient(135deg,#1c1006 0%,#7c2d12 45%,#ea580c 100%);border-radius:16px;padding:22px 24px 18px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(120,40,0,0.28);">
+      <div style="position:absolute;top:-30px;right:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,0.05);pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-20px;left:-20px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,0.04);pointer-events:none;"></div>
+      <div style="position:absolute;right:24px;top:-8px;font-size:88px;opacity:.09;pointer-events:none;">🧊</div>
+      <div style="position:relative;z-index:1;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(14px,1.8vw,20px);font-weight:800;color:#fff;letter-spacing:-0.02em;line-height:1.2;">Lab Virtual – Sifat dan Perubahan Wujud Zat</div>
+        <div style="width:48px;height:3px;background:linear-gradient(90deg,#fed7aa,#fb923c);border-radius:2px;margin:10px 0;"></div>
+        <p style="font-size:clamp(11px,1.2vw,13px);color:rgba(255,241,230,0.9);line-height:1.7;margin:0;max-width:640px;">
+          Selamat datang di laboratorium virtual IPA. Amati bagaimana <strong style="color:#fed7aa;">susunan dan gerak partikel</strong> suatu zat berubah saat dipanaskan atau didinginkan — dari es batu yang meleleh, air yang mendidih, hingga uap yang berubah kembali menjadi embun.
+        </p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div style="background:#fff;border:1px solid #dde3ec;border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(30,41,59,0.07);">
+        <div style="position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#ea580c,#fb923c);border-radius:14px 14px 0 0;"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;margin-top:4px;">
+          <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#ffedd5,#fff7ed);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🎯</div>
+          <div>
+            <div style="font-size:9px;font-weight:700;color:#ea580c;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px;">Tujuan</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(12px,1.3vw,14px);font-weight:700;color:#1e293b;">Pembelajaran</div>
+          </div>
+        </div>
+        <p style="font-size:clamp(11px,1.2vw,13px);color:#475569;line-height:1.7;margin:0;">
+          Mengidentifikasi <strong style="color:#9a3412;">sifat-sifat wujud zat</strong> (padat, cair, gas) serta menjelaskan proses perubahan wujud zat dalam kehidupan sehari-hari.
+        </p>
+      </div>
+      <div style="background:#fff;border:1px solid #dde3ec;border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(30,41,59,0.07);">
+        <div style="position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#059669,#34d399);border-radius:14px 14px 0 0;"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;margin-top:4px;">
+          <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#d1fae5,#ecfdf5);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🔬</div>
+          <div>
+            <div style="font-size:9px;font-weight:700;color:#059669;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px;">Tujuan</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(12px,1.3vw,14px);font-weight:700;color:#1e293b;">Percobaan</div>
+          </div>
+        </div>
+        <p style="font-size:clamp(11px,1.2vw,13px);color:#475569;line-height:1.7;margin:0;">
+          Mengamati <strong style="color:#059669;">perubahan wujud zat</strong> (mencair, membeku, menguap, mengembun) melalui simulasi partikel saat suhu dinaikkan atau diturunkan.
+        </p>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #dde3ec;border-radius:14px;padding:16px 18px;box-shadow:0 2px 12px rgba(30,41,59,0.07);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fef3c7,#fffbeb);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🏆</div>
+        <div>
+          <div style="font-size:9px;font-weight:700;color:#d97706;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px;">Indikator Pencapaian</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(12px,1.3vw,14px);font-weight:700;color:#1e293b;">Hasil Belajar yang Diharapkan</div>
+        </div>
+      </div>
+      <p style="font-size:clamp(11px,1.2vw,12.5px);color:#94a3b8;margin-bottom:12px;margin-top:-6px;">Setelah menyelesaikan kegiatan ini, peserta didik diharapkan mampu:</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+          <div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#ffedd5,#fed7aa);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:800;color:#ea580c;font-family:'JetBrains Mono',monospace;">1</div>
+          <span style="font-size:clamp(11px,1.2vw,13px);color:#334155;line-height:1.6;">Menjelaskan <strong style="color:#ea580c;">ciri-ciri zat padat, cair, dan gas</strong> berdasarkan bentuk dan volumenya</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+          <div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:800;color:#059669;font-family:'JetBrains Mono',monospace;">2</div>
+          <span style="font-size:clamp(11px,1.2vw,13px);color:#334155;line-height:1.6;">Menjelaskan <strong style="color:#059669;">susunan dan gerak partikel</strong> pada masing-masing wujud zat</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+          <div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:800;color:#2563eb;font-family:'JetBrains Mono',monospace;">3</div>
+          <span style="font-size:clamp(11px,1.2vw,13px);color:#334155;line-height:1.6;">Mengidentifikasi proses <strong style="color:#2563eb;">mencair, membeku, menguap, mengembun, menyublim,</strong> dan <strong style="color:#2563eb;">mengkristal</strong></span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+          <div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#fef9c3,#fef08a);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:800;color:#d97706;font-family:'JetBrains Mono',monospace;">4</div>
+          <span style="font-size:clamp(11px,1.2vw,13px);color:#334155;line-height:1.6;">Memberikan <strong style="color:#d97706;">contoh perubahan wujud zat</strong> dalam kehidupan sehari-hari</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ TEORI ═══ -->
+<div id="page-teori" class="page">
+<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+
+  <div id="teori-tabbar" style="flex-shrink:0;background:linear-gradient(135deg,#1c1006,#4a1d06);border-bottom:1px solid rgba(255,255,255,0.1);display:flex;overflow-x:auto;padding:0 10px;gap:2px;">
+    <button class="ttab active"><span class="tnum">1</span>Apa Itu Wujud Zat?</button>
+    <button class="ttab"><span class="tnum">2</span>Partikel Zat</button>
+    <button class="ttab"><span class="tnum">3</span>Perubahan Wujud</button>
+    <button class="ttab"><span class="tnum">4</span>Contoh Sehari-hari</button>
+    <button class="ttab"><span class="tnum">5</span>Suhu &amp; Titik Lebur</button>
+    <button class="ttab"><span class="tnum">6</span>Ringkasan</button>
+  </div>
+
+  <!-- Panel 1 -->
+  <div class="tpanel active" id="tp0">
+    <div class="article-hero" style="margin-bottom:14px;">
+      <div class="article-kelas">IPA Kelas 5 SD &nbsp;·&nbsp; Zat dan Perubahannya</div>
+      <div class="article-judul">Apa Itu Wujud Zat?</div>
+      <div class="article-meta"><span>🧪 3 wujud utama</span><span>📏 Bentuk &amp; volume</span></div>
+    </div>
+    <div class="article-body">
+      <p>Semua benda di sekitar kita disebut <strong>zat</strong>, yaitu sesuatu yang memiliki massa dan menempati ruang. Zat dapat ditemukan dalam tiga wujud utama: <strong>padat, cair,</strong> dan <strong>gas</strong>. Ketiga wujud ini berbeda karena susunan partikel penyusunnya tidak sama.</p>
+      <div class="callout callout-info">
+        <div class="callout-lbl">💡 Fakta Ilmiah</div>
+        <div class="callout-body">Zat yang sama dapat berpindah dari satu wujud ke wujud lain. Air misalnya bisa berupa es (padat), air (cair), atau uap (gas), tergantung suhunya. Yang berubah bukan jenis zatnya, melainkan susunan partikelnya.</div>
+      </div>
+      <div class="sep"><span>Ciri Bentuk dan Volume</span></div>
+      <table class="r0-table" style="margin:8px 0;">
+        <thead><tr><th>Wujud</th><th>Bentuk</th><th>Volume</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td>🧊 Padat</td><td style="color:#2563eb;font-weight:700;">Tetap</td><td style="color:#2563eb;font-weight:700;">Tetap</td><td>Batu, es, kayu, besi</td></tr>
+          <tr><td>💧 Cair</td><td style="color:#0891b2;font-weight:700;">Mengikuti wadah</td><td style="color:#0891b2;font-weight:700;">Tetap</td><td>Air, minyak, sirop</td></tr>
+          <tr><td>💨 Gas</td><td style="color:#ea580c;font-weight:700;">Mengikuti wadah</td><td style="color:#ea580c;font-weight:700;">Mengisi seluruh wadah</td><td>Udara, uap air, asap</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-danger">
+        <div class="callout-lbl">🔬 Mengapa Penting Dipelajari?</div>
+        <div class="callout-body">Memahami sifat wujud zat membantu kita menjelaskan banyak peristiwa sehari-hari, seperti mengapa es mencair di suhu ruang, mengapa air bisa dituang ke berbagai wadah, atau mengapa balon bisa mengembang berisi udara.</div>
+      </div>
+    </div>
+    <div class="tnav">
+      <button class="tnav-btn" data-dir="prev" disabled>← Sebelumnya</button>
+      <span class="tnav-prog">1 / 6</span>
+      <button class="tnav-btn" data-dir="next">Selanjutnya →</button>
+    </div>
+  </div>
+
+  <!-- Panel 2 -->
+  <div class="tpanel" id="tp1">
+    <div class="article-hero" style="margin-bottom:14px;">
+      <div class="article-kelas">Zat dan Partikel</div>
+      <div class="article-judul">Susunan dan Gerak Partikel Zat</div>
+      <div class="article-meta"><span>🔵 Partikel sangat kecil</span><span>⚡ Energi menentukan gerak</span></div>
+    </div>
+    <div class="article-body">
+      <p>Semua zat tersusun dari <strong>partikel-partikel yang sangat kecil</strong>, jauh lebih kecil dari yang dapat dilihat mata. Susunan dan gerak partikel inilah yang membedakan zat padat, cair, dan gas. Semakin tinggi suhu suatu zat, semakin besar energi partikelnya sehingga partikel bergerak semakin cepat dan bebas.</p>
+      <div class="sep"><span>Susunan Partikel Tiap Wujud</span></div>
+      <div class="wujud-row" style="margin:12px 0;">
+        <div class="wujud-badge wujud-padat" style="padding:14px 16px;">
+          <div class="wujud-letter" style="font-size:34px;">🧊</div>
+          <div class="wujud-name" style="font-size:11px;margin-top:4px;">Padat</div>
+          <div class="wujud-desc" style="font-size:10px;margin-top:4px;">Partikel tersusun rapat dan teratur; hanya bergetar di tempatnya, tidak berpindah posisi.</div>
+        </div>
+        <div class="wujud-badge wujud-cair" style="padding:14px 16px;">
+          <div class="wujud-letter" style="font-size:34px;">💧</div>
+          <div class="wujud-name" style="font-size:11px;margin-top:4px;">Cair</div>
+          <div class="wujud-desc" style="font-size:10px;margin-top:4px;">Partikel agak renggang dan dapat bergerak serta berpindah tempat, tetapi masih saling berdekatan.</div>
+        </div>
+        <div class="wujud-badge wujud-gas" style="padding:14px 16px;">
+          <div class="wujud-letter" style="font-size:34px;">💨</div>
+          <div class="wujud-name" style="font-size:11px;margin-top:4px;">Gas</div>
+          <div class="wujud-desc" style="font-size:10px;margin-top:4px;">Partikel sangat renggang dan bergerak sangat bebas serta cepat ke segala arah.</div>
+        </div>
+      </div>
+      <div class="callout callout-warn">
+        <div class="callout-lbl">⚠️ Ingat</div>
+        <div class="callout-body">Jarak antarpartikel dan kebebasan geraknya-lah yang membuat zat padat sulit dimampatkan, zat cair dapat mengalir, dan gas dapat mengembang mengisi seluruh ruang wadahnya.</div>
+      </div>
+    </div>
+    <div class="tnav">
+      <button class="tnav-btn" data-dir="prev">← Sebelumnya</button>
+      <span class="tnav-prog">2 / 6</span>
+      <button class="tnav-btn" data-dir="next">Selanjutnya →</button>
+    </div>
+  </div>
+
+  <!-- Panel 3 -->
+  <div class="tpanel" id="tp2">
+    <div class="article-hero" style="margin-bottom:14px;">
+      <div class="article-kelas">Perubahan Wujud Zat</div>
+      <div class="article-judul">Enam Jenis Perubahan Wujud Zat</div>
+      <div class="article-meta"><span>🔥 Menerima / melepas panas</span><span>🔁 Dapat berbalik arah</span></div>
+    </div>
+    <div class="article-body">
+      <p>Ketika suatu zat dipanaskan atau didinginkan, zat tersebut dapat berubah wujud. Ada <strong>enam jenis perubahan wujud zat</strong>: tiga di antaranya memerlukan panas, dan tiga lainnya melepaskan panas.</p>
+      <div class="sep"><span>Enam Perubahan Wujud</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0;">
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 8px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:4px;">🧊→💧</div>
+          <div style="font-size:10px;font-weight:700;color:#9a3412;">Mencair</div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.4;margin-top:3px;">Padat → Cair. Butuh panas. Contoh: es batu meleleh.</div>
+        </div>
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 8px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:4px;">💧→🧊</div>
+          <div style="font-size:10px;font-weight:700;color:#1e3a8a;">Membeku</div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.4;margin-top:3px;">Cair → Padat. Melepas panas. Contoh: air jadi es di freezer.</div>
+        </div>
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 8px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:4px;">💧→💨</div>
+          <div style="font-size:10px;font-weight:700;color:#9a3412;">Menguap</div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.4;margin-top:3px;">Cair → Gas. Butuh panas. Contoh: air mendidih jadi uap.</div>
+        </div>
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 8px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:4px;">💨→💧</div>
+          <div style="font-size:10px;font-weight:700;color:#1e3a8a;">Mengembun</div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.4;margin-top:3px;">Gas → Cair. Melepas panas. Contoh: embun di gelas dingin.</div>
+        </div>
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 8px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:4px;">🧊→💨</div>
+          <div style="font-size:10px;font-weight:700;color:#9a3412;">Menyublim</div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.4;margin-top:3px;">Padat → Gas langsung. Contoh: kapur barus menghilang.</div>
+        </div>
+        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 8px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:4px;">💨→🧊</div>
+          <div style="font-size:10px;font-weight:700;color:#1e3a8a;">Mengkristal</div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.4;margin-top:3px;">Gas → Padat langsung. Contoh: terbentuknya salju atau embun beku.</div>
+        </div>
+      </div>
+      <div class="callout callout-warn">
+        <div class="callout-lbl">⚠️ Perhatikan</div>
+        <div class="callout-body">Perubahan wujud yang menuju ke gas (mencair→menguap, menyublim) umumnya memerlukan panas, sedangkan perubahan yang menuju ke padat (membeku, mengembun, mengkristal) melepaskan panas ke lingkungan.</div>
+      </div>
+    </div>
+    <div class="tnav">
+      <button class="tnav-btn" data-dir="prev">← Sebelumnya</button>
+      <span class="tnav-prog">3 / 6</span>
+      <button class="tnav-btn" data-dir="next">Selanjutnya →</button>
+    </div>
+  </div>
+
+  <!-- Panel 4 -->
+  <div class="tpanel" id="tp3">
+    <div class="article-hero" style="margin-bottom:14px;">
+      <div class="article-kelas">Penerapan</div>
+      <div class="article-judul">Contoh Perubahan Wujud dalam Kehidupan Sehari-hari</div>
+      <div class="article-meta"><span>🏠 Terjadi di sekitar kita</span><span>👀 Mudah diamati</span></div>
+    </div>
+    <div class="article-body">
+      <p>Perubahan wujud zat bukan hanya terjadi di laboratorium, tetapi juga sangat sering kita jumpai dalam kegiatan sehari-hari. Berikut beberapa contohnya:</p>
+      <div class="fgrid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:8px;">
+        <div class="fi" style="border-left:3px solid #ea580c;"><strong>🕯️ Lilin Menyala</strong><span>Lilin padat meleleh menjadi cair di dekat api, lalu membeku kembali menjadi padat.</span></div>
+        <div class="fi" style="border-left:3px solid #ea580c;"><strong>🍦 Es Krim Meleleh</strong><span>Es krim yang dibiarkan di suhu ruang lama-lama mencair menjadi cair.</span></div>
+        <div class="fi" style="border-left:3px solid #0891b2;"><strong>🫖 Air Mendidih</strong><span>Air yang dipanaskan di atas kompor berubah menjadi uap (menguap).</span></div>
+        <div class="fi" style="border-left:3px solid #0891b2;"><strong>🥤 Gelas Berembun</strong><span>Uap air di udara mengembun menjadi titik-titik air pada gelas berisi es.</span></div>
+        <div class="fi" style="border-left:3px solid #2563eb;"><strong>👕 Jemuran Kering</strong><span>Air pada pakaian basah menguap karena panas matahari sehingga pakaian mengering.</span></div>
+        <div class="fi" style="border-left:3px solid #2563eb;"><strong>🧊 Kapur Barus Menghilang</strong><span>Kapur barus (kamper) lama-kelamaan habis karena menyublim langsung menjadi gas.</span></div>
+        <div class="fi" style="border-left:3px solid #7c3aed;"><strong>🧊 Es Batu di Freezer</strong><span>Air yang didinginkan dalam freezer membeku menjadi es batu.</span></div>
+        <div class="fi" style="border-left:3px solid #7c3aed;"><strong>❄️ Embun Beku</strong><span>Uap air di udara yang sangat dingin dapat langsung mengkristal menjadi salju atau embun beku.</span></div>
+      </div>
+    </div>
+    <div class="tnav">
+      <button class="tnav-btn" data-dir="prev">← Sebelumnya</button>
+      <span class="tnav-prog">4 / 6</span>
+      <button class="tnav-btn" data-dir="next">Selanjutnya →</button>
+    </div>
+  </div>
+
+  <!-- Panel 5 -->
+  <div class="tpanel" id="tp4">
+    <div class="article-hero" style="margin-bottom:14px;">
+      <div class="article-kelas">Faktor Penentu</div>
+      <div class="article-judul">Suhu, Titik Lebur, dan Titik Didih</div>
+      <div class="article-meta"><span>🌡️ Suhu = faktor utama</span><span>📐 Setiap zat berbeda</span></div>
+    </div>
+    <div class="article-body">
+      <p>Faktor utama yang memengaruhi perubahan wujud zat adalah <strong>suhu</strong>. Setiap zat memiliki <strong>titik lebur</strong> (suhu saat zat padat berubah menjadi cair) dan <strong>titik didih</strong> (suhu saat zat cair berubah menjadi gas) yang khas dan berbeda-beda.</p>
+      <div style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fed7aa;border-radius:14px;padding:16px 22px;margin:12px 0;text-align:center;box-shadow:0 4px 16px rgba(217,119,6,0.12);">
+        <div style="font-size:10px;font-weight:700;color:#9a3412;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Semakin Tinggi Suhu</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,3vw,28px);font-weight:800;color:#9a3412;letter-spacing:-.02em;">Padat → Cair → Gas</div>
+        <div style="font-size:11.5px;color:#b45309;margin-top:5px;font-weight:500;">Energi partikel bertambah, gerak partikel semakin bebas</div>
+      </div>
+      <div class="sep"><span>Titik Lebur &amp; Titik Didih Beberapa Zat</span></div>
+      <table class="r0-table" style="margin:8px 0;">
+        <thead><tr><th>Zat</th><th>Titik Lebur</th><th>Titik Didih</th><th>Wujud pada Suhu Ruang (25°C)</th></tr></thead>
+        <tbody>
+          <tr><td>💧 Air</td><td style="font-family:'JetBrains Mono',monospace;">0°C</td><td style="font-family:'JetBrains Mono',monospace;">100°C</td><td>Cair</td></tr>
+          <tr><td>🧴 Alkohol</td><td style="font-family:'JetBrains Mono',monospace;">−114°C</td><td style="font-family:'JetBrains Mono',monospace;">78°C</td><td>Cair</td></tr>
+          <tr><td>🕯️ Lilin</td><td style="font-family:'JetBrains Mono',monospace;">60°C</td><td style="font-family:'JetBrains Mono',monospace;">&gt;300°C</td><td>Padat</td></tr>
+          <tr><td>🪨 Besi</td><td style="font-family:'JetBrains Mono',monospace;">1538°C</td><td style="font-family:'JetBrains Mono',monospace;">2862°C</td><td>Padat</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-info">
+        <div class="callout-lbl">💡 Fakta Ilmiah</div>
+        <div class="callout-body">Karena titik leburnya sangat rendah (−114°C), alkohol selalu berwujud cair atau gas pada suhu keseharian di Bumi — hampir tidak pernah kita jumpai alkohol dalam wujud padat.</div>
+      </div>
+    </div>
+    <div class="tnav">
+      <button class="tnav-btn" data-dir="prev">← Sebelumnya</button>
+      <span class="tnav-prog">5 / 6</span>
+      <button class="tnav-btn" data-dir="next">Selanjutnya →</button>
+    </div>
+  </div>
+
+  <!-- Panel 6 -->
+  <div class="tpanel" id="tp5">
+    <div class="article-hero" style="margin-bottom:14px;">
+      <div class="article-kelas">Rangkuman</div>
+      <div class="article-judul">Ringkasan Materi</div>
+      <div class="article-meta"><span>✅ Siap praktik</span></div>
+    </div>
+    <div class="article-body">
+      <ul class="olist">
+        <li>Zat memiliki tiga wujud utama: <strong>padat, cair, dan gas</strong>, dibedakan dari bentuk dan volumenya.</li>
+        <li>Perbedaan wujud disebabkan oleh <strong>susunan dan gerak partikel</strong> penyusun zat.</li>
+        <li>Ada <strong>enam perubahan wujud</strong>: mencair, membeku, menguap, mengembun, menyublim, dan mengkristal.</li>
+        <li><strong>Suhu</strong> adalah faktor utama yang menyebabkan perubahan wujud zat.</li>
+        <li>Setiap zat memiliki <strong>titik lebur dan titik didih</strong> yang berbeda-beda.</li>
+      </ul>
+      <div class="callout callout-success">
+        <div class="callout-lbl">🚀 Siap Melanjutkan!</div>
+        <div class="callout-body">Kamu sudah mempelajari semua konsep dasar yang dibutuhkan. Sekarang buka tab <strong>Prosedur</strong> untuk melihat langkah percobaan, lalu ke <strong>Simulasi</strong> untuk mengamati langsung perubahan wujud zat dan menjawab pertanyaan diskusi!</div>
+      </div>
+    </div>
+    <div class="tnav">
+      <button class="tnav-btn" data-dir="prev">← Sebelumnya</button>
+      <span class="tnav-prog">6 / 6</span>
+      <button class="tnav-btn" data-dir="next" disabled>Selesai ✓</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══ PROSEDUR ═══ -->
+<div id="page-prosedur" class="page">
+  <div style="flex:1;overflow:hidden;padding:8px 12px 8px;display:flex;flex-direction:column;gap:7px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1;min-height:0;">
+      <div class="card" style="margin-bottom:0;overflow:auto;">
+        <div class="ch" style="margin-bottom:5px;"><div class="ci r">📋</div><div class="ct">Langkah Simulasi</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+
+          <div style="display:flex;gap:10px;background:#fff7ed10;border:1.5px solid #ea580c40;border-radius:10px;padding:8px 10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#ea580c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">1</div>
+            <p style="font-size:clamp(11px,1.2vw,13px);color:var(--text2);margin:0;line-height:1.55;">Pilih <strong>jenis zat</strong> dari panel kontrol: Air, Alkohol, atau Lilin.</p>
+          </div>
+          <div style="display:flex;gap:10px;background:#eff6ff10;border:1.5px solid #2563eb40;border-radius:10px;padding:8px 10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">2</div>
+            <p style="font-size:clamp(11px,1.2vw,13px);color:var(--text2);margin:0;line-height:1.55;">Perhatikan <strong>suhu awal</strong> pada termometer (suhu ruang, 25°C).</p>
+          </div>
+          <div style="display:flex;gap:10px;background:#ecfeff10;border:1.5px solid #0891b240;border-radius:10px;padding:8px 10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#0891b2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">3</div>
+            <p style="font-size:clamp(11px,1.2vw,13px);color:var(--text2);margin:0;line-height:1.55;">Geser slider <strong>suhu</strong>, atau klik <strong>▶ Mulai</strong> untuk menaikkan suhu secara otomatis dan bertahap.</p>
+          </div>
+          <div style="display:flex;gap:10px;background:#ecfdf510;border:1.5px solid #05966940;border-radius:10px;padding:8px 10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">4</div>
+            <p style="font-size:clamp(11px,1.2vw,13px);color:var(--text2);margin:0;line-height:1.55;">Amati <strong>susunan dan gerak partikel</strong> di dalam tabung simulasi saat suhu berubah.</p>
+          </div>
+          <div style="display:flex;gap:10px;background:#fff7ed10;border:1.5px solid #d9770640;border-radius:10px;padding:8px 10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#d97706;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">5</div>
+            <p style="font-size:clamp(11px,1.2vw,13px);color:var(--text2);margin:0;line-height:1.55;">Catat suhu saat zat mulai <strong>mencair</strong> (berubah dari padat ke cair).</p>
+          </div>
+          <div style="display:flex;gap:10px;background:#faf5ff10;border:1.5px solid #7c3aed40;border-radius:10px;padding:8px 10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">6</div>
+            <p style="font-size:clamp(11px,1.2vw,13px);color:var(--text2);margin:0;line-height:1.55;">Catat suhu saat zat mulai <strong>menguap</strong> (berubah dari cair ke gas).</p>
+          </div>
+          <div style="display:flex;gap:10px;background:#fff1f210;border:1.5px solid #dc262640;border-radius:10px;padding:8px 10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">7</div>
+            <p style="font-size:clamp(11px,1.2vw,13px);color:var(--text2);margin:0;line-height:1.55;">Klik <strong>⏹ Stop</strong> untuk menghentikan animasi kapan saja.</p>
+          </div>
+          <div style="display:flex;gap:10px;background:#f8fafc10;border:1.5px solid #94a3b840;border-radius:10px;padding:8px 10px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#64748b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">8</div>
+            <p style="font-size:clamp(11px,1.2vw,13px);color:var(--text2);margin:0;line-height:1.55;">Klik <strong>↺ Reset</strong>, lalu ulangi percobaan dengan zat lain dan bandingkan hasilnya pada lembar kerja.</p>
+          </div>
+
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div class="card" style="margin-bottom:0;border-color:rgba(234,88,12,.25);">
+          <div class="ch" style="margin-bottom:5px;"><div class="ci r">⚠️</div><div class="ct" style="color:var(--red)">Perhatikan!</div></div>
+          <ul class="olist" style="font-size:11px;">
+            <li>Amati partikel dengan teliti sebelum mencatat wujud zat</li>
+            <li>Klik <strong>Reset</strong> sebelum memulai percobaan baru</li>
+            <li><strong>Ubah satu variabel saja</strong> (jenis zat) per percobaan agar perbandingan valid</li>
+            <li>Catat setiap hasil di lembar kerja observasi</li>
+            <li>Perhatikan bahwa setiap zat memiliki titik lebur dan titik didih berbeda</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="ch" style="margin-bottom:5px;"><div class="ci y">💡</div><div class="ct">Variabel Percobaan</div></div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="fi" style="border-left:3px solid var(--acc);"><strong>Variabel Bebas</strong><span>Jenis zat (air, alkohol, lilin) dan suhu yang diberikan</span></div>
+            <div class="fi" style="border-left:3px solid #2563eb;"><strong>Variabel Terikat</strong><span>Wujud zat (padat/cair/gas) dan suhu saat zat berubah wujud</span></div>
+            <div class="fi" style="border-left:3px solid #059669;"><strong>Variabel Kontrol</strong><span>Tekanan udara dianggap tetap (1 atm) selama percobaan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SIMULASI ═══ -->
+<div id="page-simulasi" class="page">
+  <div style="flex:1;overflow:hidden;padding:8px 12px 10px;display:flex;gap:8px;">
+    <div class="ctrl-panel" style="width:196px;flex-shrink:0;">
+      <h3>⚙️ Panel Kontrol</h3>
+      <div class="cg"><label>Jenis Zat</label>
+        <select id="selZat">
+          <option value="air" selected>💧 Air (H₂O)</option>
+          <option value="alkohol">🧴 Alkohol</option>
+          <option value="lilin">🕯️ Lilin</option>
+        </select>
+      </div>
+      <div class="cg">
+        <label>Suhu: <span id="suhuLabel" style="font-family:'JetBrains Mono',monospace;color:var(--acc);font-weight:700;">25°C</span></label>
+        <input type="range" id="slSuhu" min="-30" max="150" step="1" value="25">
+      </div>
+      <div class="cg"><label>Kecepatan Animasi</label>
+        <select id="selSpeed">
+          <option value="0.25">🐢 Sangat Lambat</option>
+          <option value="0.5">🐌 Lambat</option>
+          <option value="1.0" selected>🚶 Normal</option>
+          <option value="2.0">🏃 Cepat</option>
+        </select>
+      </div>
+      <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:7px;padding:8px;text-align:center;">
+        <div style="font-size:9px;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;">Wujud Saat Ini</div>
+        <div id="wujudIkon" style="font-size:26px;line-height:1;">💧</div>
+        <div id="wujudBesar" style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#0891b2;">Cair</div>
+      </div>
+      <div class="cg" style="display:flex;gap:8px;font-size:10.5px;color:var(--text2);">
+        <div style="flex:1;background:var(--surf2);border:1px solid var(--border);border-radius:6px;padding:6px;text-align:center;">
+          <div style="font-size:9px;color:var(--text3);text-transform:uppercase;">Titik Lebur</div>
+          <div id="leburVal" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text);">0°C</div>
+        </div>
+        <div style="flex:1;background:var(--surf2);border:1px solid var(--border);border-radius:6px;padding:6px;text-align:center;">
+          <div style="font-size:9px;color:var(--text3);text-transform:uppercase;">Titik Didih</div>
+          <div id="didihVal" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text);">100°C</div>
+        </div>
+      </div>
+      <button class="btn btn-start" id="btnStart">▶ Mulai Pemanasan</button>
+      <button class="btn btn-stop" id="btnStop" disabled>⏹ Stop</button>
+      <button class="btn btn-reset" id="btnReset">↺ Reset</button>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:7px;overflow:hidden;min-width:0;">
+      <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0;margin-bottom:0;padding:9px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-shrink:0;">
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--acc3);">🧪 Simulasi Partikel Zat</div>
+          <div style="display:flex;gap:12px;align-items:center;font-size:10px;color:var(--text2);">
+            <span><span class="legend-dot" style="background:#2563eb;"></span>Padat</span>
+            <span><span class="legend-dot" style="background:#0891b2;"></span>Cair</span>
+            <span><span class="legend-dot" style="background:#ea580c;"></span>Gas</span>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;gap:10px;min-height:0;">
+          <div class="thermo-wrap">
+            <div class="thermo-tube"><div class="thermo-fill" id="thermoFill" style="height:35%;"></div></div>
+            <div class="thermo-bulb" id="thermoBulb"></div>
+            <div class="thermo-label" id="thermoLabel">25°</div>
+          </div>
+          <div class="stage-wrap">
+            <canvas id="zatCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <div class="sbox"><span class="sv" id="statSuhu">25°C</span><span class="sl">🌡️ Suhu</span></div>
+        <div class="sbox"><span class="sv" id="statWujud" style="color:#0891b2;">Cair</span><span class="sl">🔎 Wujud</span></div>
+        <div class="sbox"><span class="sv" id="statWaktu">0.0 s</span><span class="sl">⏱️ Waktu</span></div>
+        <div class="sbox"><span class="sv" id="statPerubahan" style="color:#ea580c;">0</span><span class="sl">🔁 Perubahan</span></div>
+      </div>
+      <div class="card" style="flex-shrink:0;overflow:auto;margin-bottom:0;max-height:130px;">
+        <div class="ch" style="margin-bottom:4px;"><div class="ci y">📊</div><div class="ct">Lembar Kerja Observasi</div></div>
+        <table class="wstable">
+          <thead><tr><th>#</th><th>Zat</th><th>Suhu Berubah</th><th>Jenis Perubahan</th><th>Waktu</th></tr></thead>
+          <tbody id="wsBody"><tr><td colspan="5" style="text-align:center;color:var(--text3);padding:10px;">Jalankan simulasi untuk mengisi lembar kerja.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DISKUSI ═══ -->
+<div id="page-diskusi" class="page">
+  <div style="flex:1;overflow:hidden;padding:8px 12px 8px;display:flex;flex-direction:column;gap:6px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:clamp(10px,1.1vw,12px);letter-spacing:.12em;color:var(--acc);text-transform:uppercase;">Pertanyaan Diskusi</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:clamp(16px,2vw,20px);font-weight:700;color:var(--acc3);">Diskusi <span style="color:var(--acc2)">Hasil Percobaan</span></div>
+      </div>
+      <button id="btnHapusJawaban" style="padding:5px 12px;border-radius:6px;background:var(--surf2);border:1px solid var(--border);color:var(--text2);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;cursor:pointer;">↺ Hapus Jawaban</button>
+      <button id="btnCetak" style="display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,#9a3412,#ea580c);color:#fff;border:none;border-radius:6px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:5px 12px;cursor:pointer;box-shadow:0 2px 8px rgba(234,88,12,0.25);">🖨️ Cetak / Download PDF</button>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:6px;min-height:0;">
+      <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;">
+        <div class="ch" style="margin-bottom:4px;"><div class="ci r" style="min-width:22px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">1</div><div class="ct" style="font-size:clamp(12px,1.3vw,14px);">Apa yang terjadi pada susunan dan gerak partikel saat es (padat) berubah menjadi air (cair)?</div></div>
+        <textarea class="disc-area" id="dq1" placeholder="Tuliskan jawabanmu di sini..." style="flex:1;min-height:0;"></textarea>
+      </div>
+      <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;">
+        <div class="ch" style="margin-bottom:4px;"><div class="ci r" style="min-width:22px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">2</div><div class="ct" style="font-size:clamp(12px,1.3vw,14px);">Mengapa air yang terus dipanaskan lama-lama akan berubah menjadi uap (gas)?</div></div>
+        <textarea class="disc-area" id="dq2" placeholder="Tuliskan jawabanmu di sini..." style="flex:1;min-height:0;"></textarea>
+      </div>
+      <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;">
+        <div class="ch" style="margin-bottom:4px;"><div class="ci r" style="min-width:22px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">3</div><div class="ct" style="font-size:clamp(12px,1.3vw,14px);">Sebutkan satu contoh perubahan wujud di sekitarmu yang melepaskan panas, lalu jelaskan!</div></div>
+        <textarea class="disc-area" id="dq3" placeholder="Tuliskan jawabanmu di sini..." style="flex:1;min-height:0;"></textarea>
+      </div>
+      <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;">
+        <div class="ch" style="margin-bottom:4px;"><div class="ci r" style="min-width:22px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">4</div><div class="ct" style="font-size:clamp(12px,1.3vw,14px);">Mengapa titik lebur lilin lebih tinggi daripada titik lebur es? Apa artinya bagi susunan partikelnya?</div></div>
+        <textarea class="disc-area" id="dq4" placeholder="Tuliskan jawabanmu di sini..." style="flex:1;min-height:0;"></textarea>
+      </div>
+      <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;grid-column:span 2;">
+        <div class="ch" style="margin-bottom:4px;"><div class="ci r" style="min-width:22px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">5</div><div class="ct" style="font-size:clamp(12px,1.3vw,14px);">Jelaskan perbedaan hasil pengamatanmu terhadap air dan alkohol saat dipanaskan sampai suhu yang sama, berdasarkan simulasi yang kamu lakukan!</div></div>
+        <textarea class="disc-area" id="dq5" placeholder="Tuliskan jawabanmu di sini..." style="flex:1;min-height:0;"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /#app -->
+
+<script>
+/* ===== Loading Screen ===== */
+(function(){
+  var bar = document.getElementById('loadBar');
+  var pct = document.getElementById('loadPercent');
+  var status = document.getElementById('loadStatus');
+  var btn = document.getElementById('btnMulai');
+  var p = 0;
+  var msgs = ['Menyiapkan tabung reaksi...', 'Memuat data partikel...', 'Mengatur termometer...', 'Menyalakan pemanas virtual...'];
+  var timer = setInterval(function(){
+    p += Math.floor(Math.random()*12)+6;
+    if(p >= 100){
+      p = 100;
+      clearInterval(timer);
+      status.textContent = '✅ Laboratorium siap digunakan!';
+      btn.classList.add('show');
+    } else {
+      status.textContent = msgs[Math.floor(p/26) % msgs.length];
+    }
+    bar.style.width = p + '%';
+    pct.textContent = p + '%';
+  }, 160);
+
+  btn.addEventListener('click', function(){
+    document.getElementById('loadScreen').classList.add('hide');
+  });
+})();
+
+/* ===== Navigasi Header ===== */
+(function(){
+  var navButtons = document.querySelectorAll('.nb');
+  var pages = document.querySelectorAll('.page');
+  var nav = document.getElementById('mainNav');
+  var menuToggle = document.getElementById('menuToggle');
+
+  navButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.getAttribute('data-page');
+      navButtons.forEach(function(b){ b.classList.remove('active'); });
+      pages.forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('page-'+target).classList.add('active');
+      nav.classList.remove('open');
+    });
+  });
+
+  menuToggle.addEventListener('click', function(){
+    nav.classList.toggle('open');
+  });
+})();
+
+/* ===== Tab Teori ===== */
+(function(){
+  var tabs = document.querySelectorAll('.ttab');
+  var panels = document.querySelectorAll('.tpanel');
+  var navBtns = document.querySelectorAll('#page-teori .tnav-btn');
+
+  function showPanel(idx){
+    tabs.forEach(function(t,i){ t.classList.toggle('active', i===idx); });
+    panels.forEach(function(p,i){ p.classList.toggle('active', i===idx); });
+    document.querySelectorAll('.tnav-prog').forEach(function(el){ el.textContent = (idx+1)+' / '+panels.length; });
+    document.querySelectorAll('#page-teori .tnav-btn[data-dir="prev"]').forEach(function(b){ b.disabled = (idx===0); });
+    document.querySelectorAll('#page-teori .tnav-btn[data-dir="next"]').forEach(function(b){ b.disabled = (idx===panels.length-1); });
+    document.getElementById('page-teori').querySelector('.tpanel.active').scrollTop = 0;
+  }
+
+  tabs.forEach(function(tab, idx){
+    tab.addEventListener('click', function(){ showPanel(idx); });
+  });
+
+  navBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cur = -1;
+      tabs.forEach(function(t,i){ if(t.classList.contains('active')) cur = i; });
+      var dir = btn.getAttribute('data-dir');
+      var next = dir==='next' ? cur+1 : cur-1;
+      if(next>=0 && next<panels.length) showPanel(next);
+    });
+  });
+
+  showPanel(0);
+})();
+
+/* ===== Simulasi Perubahan Wujud Zat ===== */
+(function(){
+  var ZAT = {
+    air:     { nama:'Air (H₂O)',   icon:'💧', lebur:0,    didih:100, warna:[2,132,199]   },
+    alkohol: { nama:'Alkohol',     icon:'🧴', lebur:-114, didih:78,  warna:[124,58,237]  },
+    lilin:   { nama:'Lilin',       icon:'🕯️', lebur:60,   didih:340, warna:[217,119,6]   }
+  };
+  var SUHU_MIN = -30, SUHU_MAX = 150;
+
+  var selZat = document.getElementById('selZat');
+  var slSuhu = document.getElementById('slSuhu');
+  var suhuLabel = document.getElementById('suhuLabel');
+  var selSpeed = document.getElementById('selSpeed');
+  var btnStart = document.getElementById('btnStart');
+  var btnStop = document.getElementById('btnStop');
+  var btnReset = document.getElementById('btnReset');
+  var wujudBesar = document.getElementById('wujudBesar');
+  var wujudIkon = document.getElementById('wujudIkon');
+  var leburVal = document.getElementById('leburVal');
+  var didihVal = document.getElementById('didihVal');
+  var statSuhu = document.getElementById('statSuhu');
+  var statWujud = document.getElementById('statWujud');
+  var statWaktu = document.getElementById('statWaktu');
+  var statPerubahan = document.getElementById('statPerubahan');
+  var wsBody = document.getElementById('wsBody');
+  var thermoFill = document.getElementById('thermoFill');
+  var thermoBulb = document.getElementById('thermoBulb');
+  var thermoLabel = document.getElementById('thermoLabel');
+  var canvas = document.getElementById('zatCanvas');
+  var ctx = canvas.getContext('2d');
+
+  var suhu = parseFloat(slSuhu.value);
+  var prevWujud = null;
+  var running = false;
+  var heatTimer = null;
+  var startTime = null;
+  var logCount = 0;
+  var particles = [];
+  var rafId = null;
+  var t = 0;
+
+  function currentZat(){ return ZAT[selZat.value]; }
+
+  function getWujud(zat, s){
+    if(s < zat.lebur) return 'padat';
+    if(s < zat.didih) return 'cair';
+    return 'gas';
+  }
+
+  function wujudLabel(w){
+    return w==='padat' ? 'Padat' : (w==='cair' ? 'Cair' : 'Gas');
+  }
+  function wujudIconFor(w){
+    return w==='padat' ? '🧊' : (w==='cair' ? '💧' : '💨');
+  }
+  function wujudColor(w){
+    return w==='padat' ? '#2563eb' : (w==='cair' ? '#0891b2' : '#ea580c');
+  }
+
+  function resizeCanvas(){
+    var rect = canvas.parentElement.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    initParticles();
+  }
+
+  function getContainerRect(){
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var pad = 24;
+    return { x:pad, y:pad, w:w-pad*2, h:h-pad*2 };
+  }
+
+  var N = 46;
+
+  function initParticles(){
+    var cw = canvas.clientWidth, ch = canvas.clientHeight;
+    particles = [];
+    for(var i=0;i<N;i++){
+      particles.push({
+        x: Math.random()*cw, y: Math.random()*ch,
+        vx:(Math.random()-0.5)*0.6, vy:(Math.random()-0.5)*0.6,
+        homeX:0, homeY:0, jitter: Math.random()*Math.PI*2
+      });
+    }
+    layoutParticles();
+  }
+
+  function layoutParticles(){
+    var rect = getContainerRect();
+    var zat = currentZat();
+    var w = getWujud(zat, suhu);
+    if(w === 'padat'){
+      var bw = rect.w*0.4, bh = rect.h*0.32;
+      var bx = rect.x + (rect.w-bw)/2, by = rect.y+rect.h-bh;
+      var cols = 7, rows = Math.ceil(N/cols);
+      var idx=0;
+      for(var r=0;r<rows;r++){
+        for(var c=0;c<cols;c++){
+          if(idx>=N) break;
+          particles[idx].homeX = bx + (c+0.5)*(bw/cols);
+          particles[idx].homeY = by + (r+0.5)*(bh/rows);
+          particles[idx].x = particles[idx].homeX;
+          particles[idx].y = particles[idx].homeY;
+          idx++;
+        }
+      }
+    } else if(w === 'cair'){
+      var lh = rect.h*0.48;
+      var ly = rect.y+rect.h-lh;
+      particles.forEach(function(p){
+        p.x = rect.x + Math.random()*rect.w;
+        p.y = ly + Math.random()*lh;
+      });
+    } else {
+      particles.forEach(function(p){
+        p.x = rect.x + Math.random()*rect.w;
+        p.y = rect.y + Math.random()*rect.h;
+      });
+    }
+  }
+
+  function drawContainer(){
+    var rect = getContainerRect();
+    ctx.save();
+    ctx.strokeStyle = '#c5cfe0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(rect.x, rect.y, rect.w, rect.h, 10) : ctx.rect(rect.x, rect.y, rect.w, rect.h);
+    ctx.stroke();
+    ctx.restore();
+    return rect;
+  }
+
+  function drawZone(rect, w, zat){
+    ctx.save();
+    var rgb = zat.warna;
+    if(w === 'padat'){
+      var bw = rect.w*0.4, bh = rect.h*0.32;
+      var bx = rect.x + (rect.w-bw)/2, by = rect.y+rect.h-bh;
+      ctx.fillStyle = 'rgba('+rgb.join(',')+',0.10)';
+      ctx.strokeStyle = 'rgba('+rgb.join(',')+',0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(bx,by,bw,bh);
+      ctx.strokeRect(bx,by,bw,bh);
+    } else if(w === 'cair'){
+      var lh = rect.h*0.48;
+      var ly = rect.y+rect.h-lh;
+      ctx.fillStyle = 'rgba('+rgb.join(',')+',0.10)';
+      ctx.fillRect(rect.x, ly, rect.w, lh);
+      ctx.strokeStyle = 'rgba('+rgb.join(',')+',0.4)';
+      ctx.beginPath();
+      ctx.moveTo(rect.x, ly);
+      ctx.lineTo(rect.x+rect.w, ly);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = 'rgba('+rgb.join(',')+',0.06)';
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    }
+    ctx.restore();
+  }
+
+  function step(){
+    var zat = currentZat();
+    var w = getWujud(zat, suhu);
+    var rect = getContainerRect();
+    var rgb = zat.warna;
+    var speedMul = parseFloat(selSpeed.value);
+
+    if(w === 'padat'){
+      particles.forEach(function(p){
+        p.jitter += 0.15*speedMul;
+        p.x = p.homeX + Math.sin(p.jitter)*1.6;
+        p.y = p.homeY + Math.cos(p.jitter*1.3)*1.6;
+      });
+    } else if(w === 'cair'){
+      var lh = rect.h*0.48, ly = rect.y+rect.h-lh;
+      particles.forEach(function(p){
+        p.vx += (Math.random()-0.5)*0.12*speedMul;
+        p.vy += (Math.random()-0.5)*0.12*speedMul;
+        var sp = Math.hypot(p.vx,p.vy), maxSp = 1.1*speedMul;
+        if(sp>maxSp){ p.vx=p.vx/sp*maxSp; p.vy=p.vy/sp*maxSp; }
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < rect.x+4){ p.x=rect.x+4; p.vx*=-1; }
+        if(p.x > rect.x+rect.w-4){ p.x=rect.x+rect.w-4; p.vx*=-1; }
+        if(p.y < ly+4){ p.y=ly+4; p.vy*=-1; }
+        if(p.y > rect.y+rect.h-4){ p.y=rect.y+rect.h-4; p.vy*=-1; }
+      });
+    } else {
+      particles.forEach(function(p){
+        p.vx += (Math.random()-0.5)*0.25*speedMul;
+        p.vy += (Math.random()-0.5)*0.25*speedMul;
+        var sp = Math.hypot(p.vx,p.vy), maxSp = 3.2*speedMul, minSp = 1.2*speedMul;
+        if(sp>maxSp){ p.vx=p.vx/sp*maxSp; p.vy=p.vy/sp*maxSp; }
+        if(sp<minSp && sp>0.001){ p.vx=p.vx/sp*minSp; p.vy=p.vy/sp*minSp; }
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < rect.x+4){ p.x=rect.x+4; p.vx*=-1; }
+        if(p.x > rect.x+rect.w-4){ p.x=rect.x+rect.w-4; p.vx*=-1; }
+        if(p.y < rect.y+4){ p.y=rect.y+4; p.vy*=-1; }
+        if(p.y > rect.y+rect.h-4){ p.y=rect.y+rect.h-4; p.vy*=-1; }
+      });
+    }
+
+    ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
+    var r2 = drawContainer();
+    drawZone(r2, w, zat);
+    ctx.fillStyle = 'rgb('+rgb.join(',')+')';
+    particles.forEach(function(p){
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.2, 0, Math.PI*2);
+      ctx.fill();
+    });
+
+    rafId = requestAnimationFrame(step);
+  }
+
+  function updateUI(){
+    var zat = currentZat();
+    var w = getWujud(zat, suhu);
+    suhuLabel.textContent = Math.round(suhu) + '°C';
+    leburVal.textContent = zat.lebur + '°C';
+    didihVal.textContent = (zat.didih > 150 ? '>150°C' : zat.didih + '°C');
+    wujudBesar.textContent = wujudLabel(w);
+    wujudBesar.style.color = wujudColor(w);
+    wujudIkon.textContent = wujudIconFor(w);
+    statSuhu.textContent = Math.round(suhu) + '°C';
+    statWujud.textContent = wujudLabel(w);
+    statWujud.style.color = wujudColor(w);
+
+    var frac = (suhu - SUHU_MIN) / (SUHU_MAX - SUHU_MIN);
+    frac = Math.max(0, Math.min(1, frac));
+    thermoFill.style.height = (frac*100) + '%';
+    var col = wujudColor(w);
+    thermoFill.style.background = 'linear-gradient(0deg,'+col+','+col+')';
+    thermoBulb.style.background = col;
+    thermoLabel.textContent = Math.round(suhu)+'°'; 
+
+    if(prevWujud !== null && prevWujud !== w){
+      logTransition(zat, prevWujud, w);
+    }
+    prevWujud = w;
+  }
+
+  function logTransition(zat, from, to){
+    var jenis = '';
+    if(from==='padat' && to==='cair') jenis = '🧊→💧 Mencair';
+    else if(from==='cair' && to==='padat') jenis = '💧→🧊 Membeku';
+    else if(from==='cair' && to==='gas') jenis = '💧→💨 Menguap';
+    else if(from==='gas' && to==='cair') jenis = '💨→💧 Mengembun';
+    else if(from==='padat' && to==='gas') jenis = '🧊→💨 Menyublim';
+    else if(from==='gas' && to==='padat') jenis = '💨→🧊 Mengkristal';
+    else jenis = from+' → '+to;
+
+    logCount++;
+    if(logCount === 1){ wsBody.innerHTML = ''; }
+    var waktu = startTime ? (((Date.now()-startTime)/1000).toFixed(1)+' s') : '-';
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+logCount+'</td><td>'+zat.nama+'</td><td>'+Math.round(suhu)+'°C</td><td>'+jenis+'</td><td>'+waktu+'</td>';
+    wsBody.appendChild(tr);
+    statPerubahan.textContent = logCount;
+  }
+
+  function setSuhu(v){
+    suhu = Math.max(SUHU_MIN, Math.min(SUHU_MAX, v));
+    slSuhu.value = suhu;
+    layoutParticles();
+    updateUI();
+  }
+
+  slSuhu.addEventListener('input', function(){ setSuhu(parseFloat(slSuhu.value)); });
+  selZat.addEventListener('change', function(){
+    logCount = 0;
+    wsBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:10px;">Jalankan simulasi untuk mengisi lembar kerja.</td></tr>';
+    statPerubahan.textContent = '0';
+    prevWujud = null;
+    layoutParticles();
+    updateUI();
+  });
+
+  btnStart.addEventListener('click', function(){
+    if(running) return;
+    running = true;
+    startTime = Date.now();
+    btnStart.disabled = true;
+    btnStop.disabled = false;
+    selZat.disabled = true;
+    slSuhu.disabled = true;
+    var stepDeg = 1;
+    var intervalMs = 1000 / (parseFloat(selSpeed.value)*10);
+    heatTimer = setInterval(function(){
+      if(suhu >= SUHU_MAX){ stopHeating(); return; }
+      setSuhu(suhu + stepDeg);
+    }, Math.max(30, intervalMs));
+  });
+
+  function stopHeating(){
+    running = false;
+    clearInterval(heatTimer);
+    btnStart.disabled = false;
+    btnStop.disabled = true;
+    selZat.disabled = false;
+    slSuhu.disabled = false;
+  }
+  btnStop.addEventListener('click', stopHeating);
+
+  btnReset.addEventListener('click', function(){
+    stopHeating();
+    logCount = 0;
+    prevWujud = null;
+    statWaktu.textContent = '0.0 s';
+    statPerubahan.textContent = '0';
+    wsBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:10px;">Jalankan simulasi untuk mengisi lembar kerja.</td></tr>';
+    setSuhu(25);
+  });
+
+  // update elapsed time display continuously
+  setInterval(function(){
+    if(running && startTime){
+      statWaktu.textContent = ((Date.now()-startTime)/1000).toFixed(1)+' s';
+    }
+  }, 100);
+
+  window.addEventListener('resize', resizeCanvas);
+
+  // init
+  resizeCanvas();
+  updateUI();
+  step();
+})();
+
+/* ===== Diskusi ===== */
+(function(){
+  var clearBtn = document.getElementById('btnHapusJawaban');
+  var printBtn = document.getElementById('btnCetak');
+  if(clearBtn){
+    clearBtn.addEventListener('click', function(){
+      document.querySelectorAll('.disc-area').forEach(function(t){ t.value=''; });
+    });
+  }
+  if(printBtn){
+    printBtn.addEventListener('click', function(){ window.print(); });
+  }
+})();
+
+</script>
+</body>
+</html>
